@@ -1,0 +1,71 @@
+{
+  "conditions": [
+    {
+      "name": "MX",
+      "expression": "device.country in ['MX']",
+      "tagColor": "BROWN"
+    },
+    {
+      "name": "PE",
+      "expression": "device.country in ['PE']",
+      "tagColor": "INDIGO"
+    },
+    {
+      "name": "CO",
+      "expression": "device.country in ['CO']",
+      "tagColor": "BROWN"
+    },
+    {
+      "name": "CL",
+      "expression": "device.country in ['CL']",
+      "tagColor": "CYAN"
+    },
+    {
+      "name": "AR",
+      "expression": "device.country in ['AR']",
+      "tagColor": "TEAL"
+    },
+    {
+      "name": "EC",
+      "expression": "device.country in ['EC']",
+      "tagColor": "DEEP_ORANGE"
+    }
+  ],
+  "parameters": {
+    "afun_ios": {
+      "defaultValue": {
+        "value": ""
+      },
+      "conditionalValues": {
+        "MX": {
+          "value": "aHR0cHM6Ly9qdWdhcmlvLnRlY2gvP2NoPTIxMDAwMiZfYmxzZz0xOTk1Mjcw"
+        },
+        "PE": {
+          "value": "aHR0cHM6Ly9lbHVja3BlLmZpdC8/Y2g9NjkwMDEyJl9ibHNnPTE5OTUyNzA="
+        },
+        "CO": {
+          "value": "aHR0cHM6Ly9lbHVjay5wcm8vP2NoPTg5MDAxMiZfYmxzZz0xOTk1Mjcw"
+        },
+        "CL": {
+          "value": ""
+        },
+        "AR": {
+          "value": ""
+        },
+        "EC": {
+          "value": ""
+        }
+      },
+      "valueType": "STRING"
+    }
+  },
+  "version": {
+    "versionNumber": "7",
+    "updateTime": "2026-07-28T02:07:03.188030Z",
+    "updateUser": {
+      "email": "liudemon623@gmail.com"
+    },
+    "updateOrigin": "CONSOLE",
+    "updateType": "INCREMENTAL_UPDATE"
+  }
+}
