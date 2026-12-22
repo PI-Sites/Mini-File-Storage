@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BLS-IGT1774-Magic Mania Spin Club</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      padding: 24px;
+      background: #fafafa;
+    }
+    h1 {
+      margin: 0 0 24px;
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    table {
+      border-collapse: collapse;
+      background: #fff;
+      max-width: 900px;
+      width: 100%;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+    th, td {
+      border: 1px solid #e6e6e6;
+      padding: 12px 16px;
+      text-align: center;
+      word-break: break-all;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    th {
+      width: 120px;
+      background: #f5f7fa;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    td.op {
+      width: 90px;
+      white-space: nowrap;
+    }
+    .copy-btn {
+      padding: 4px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      background: #1677ff;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+    }
+    .copy-btn:hover:not(:disabled) { opacity: 0.88; }
+    .copy-btn:disabled { background: #ccc; cursor: not-allowed; }
+    a { color: #1677ff; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>BLS智能交付系统</h1>
+  <table>
+    <tbody>
+      <tr><th>商店地址</th><td><a href="https://play.google.com/store/apps/details?id=com.magic.matchgemsspinclub.game" target="_blank" rel="noopener noreferrer">Magic Mania Spin Club</a></td><td class="op"><button type="button" class="copy-btn" data-copy="https://play.google.com/store/apps/details?id=com.magic.matchgemsspinclub.game">复制</button></td></tr>
+      <tr><th>包名</th><td>com.magic.matchgemsspinclub.game</td><td class="op"><button type="button" class="copy-btn" data-copy="com.magic.matchgemsspinclub.game">复制</button></td></tr>
+      <tr><th>启动类名</th><td>com.unity3d.player.UnityPlayerActivity</td><td class="op"><button type="button" class="copy-btn" data-copy="com.unity3d.player.UnityPlayerActivity">复制</button></td></tr>
+      <tr><th>SHA1</th><td></td><td class="op"><button type="button" class="copy-btn" data-copy="" disabled>复制</button></td></tr>
+      <tr><th>FB散列</th><td></td><td class="op"><button type="button" class="copy-btn" data-copy="" disabled>复制</button></td></tr>
+      <tr><th>隐私政策</th><td><a href="https://pi-sites.github.io/Privacy-Policy-Page/bls/1774-magic_mania_spin_club.html" target="_blank" rel="noopener noreferrer">隐私政策</a></td><td class="op"><button type="button" class="copy-btn" data-copy="https://pi-sites.github.io/Privacy-Policy-Page/bls/1774-magic_mania_spin_club.html">复制</button></td></tr>
+      <tr><th>Firebase</th><td>igt1774-magic-mania-spin-club-firebase-adminsdk-fbsvc-46bf5b8880.json</td><td class="op"><button type="button" class="copy-btn" id="fbDownloadBtn">下载</button></td></tr>
+    </tbody>
+  </table>
+  <script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest(".copy-btn") : null;
+    if (!btn || btn.disabled) return;
+    var text = btn.getAttribute("data-copy") || "";
+    if (!text) return;
+    var done = function () {
+      var prev = btn.textContent;
+      btn.textContent = "已复制";
+      setTimeout(function () { btn.textContent = prev; }, 1200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        fallbackCopy(text);
+        done();
+      });
+    } else {
+      fallbackCopy(text);
+      done();
+    }
+  });
+  var FB_FILE_NAME = "igt1774-magic-mania-spin-club-firebase-adminsdk-fbsvc-46bf5b8880.json";
+  var FB_CIPHER_B64 = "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";
+  var FB_PASSWORD_B64 = "OTUyNw==";
+  function strToUtf8Bytes(str) {
+    var bytes = new Uint8Array(str.length);
+    for (var i = 0; i < str.length; i++) bytes[i] = str.charCodeAt(i);
+    return bytes;
+  }
+  function utf8BytesToStr(bytes) {
+    return String.fromCharCode.apply(null, Array.from(bytes));
+  }
+  function bytesToWordArray(bytes) {
+    var words = [];
+    for (var i = 0; i < bytes.length; i += 4) {
+      words.push(((bytes[i] || 0) << 24) | ((bytes[i + 1] || 0) << 16) | ((bytes[i + 2] || 0) << 8) | (bytes[i + 3] || 0));
+    }
+    return CryptoJS.lib.WordArray.create(words, bytes.length);
+  }
+  function wordArrayToBytes(wordArray) {
+    var words = wordArray.words, sigBytes = wordArray.sigBytes;
+    var bytes = new Uint8Array(sigBytes);
+    for (var i = 0; i < sigBytes; i++) {
+      bytes[i] = (words[Math.floor(i / 4)] >>> (24 - (i % 4) * 8)) & 0xff;
+    }
+    return bytes;
+  }
+  function base64ToBytes(base64) {
+    var binary = atob(base64);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+  function evpBytesToKey(password, salt, keyLen, ivLen) {
+    var derived = new Uint8Array(0);
+    var prev = new Uint8Array(0);
+    while (derived.length < keyLen + ivLen) {
+      var data = new Uint8Array(prev.length + password.length + salt.length);
+      data.set(prev, 0);
+      data.set(password, prev.length);
+      data.set(salt, prev.length + password.length);
+      prev = wordArrayToBytes(CryptoJS.MD5(bytesToWordArray(data)));
+      var tmp = new Uint8Array(derived.length + prev.length);
+      tmp.set(derived, 0);
+      tmp.set(prev, derived.length);
+      derived = tmp;
+    }
+    return { key: derived.slice(0, keyLen), iv: derived.slice(keyLen, keyLen + ivLen) };
+  }
+  function decryptOpenSslAes(base64Cipher, passwordB64) {
+    var data = base64ToBytes(base64Cipher);
+    var header = String.fromCharCode.apply(null, Array.from(data.slice(0, 8)));
+    if (header !== "Salted__") throw new Error("Not OpenSSL salted format");
+    var salt = data.slice(8, 16);
+    var cipherBytes = data.slice(16);
+    var passwordBytes = strToUtf8Bytes(atob(passwordB64));
+    var kv = evpBytesToKey(passwordBytes, salt, 32, 16);
+    var decrypted = CryptoJS.AES.decrypt(
+      { ciphertext: bytesToWordArray(cipherBytes) },
+      bytesToWordArray(kv.key),
+      { iv: bytesToWordArray(kv.iv), mode: CryptoJS.mode.CBC, padding: CryptoJS.pad.Pkcs7 }
+    );
+    return utf8BytesToStr(wordArrayToBytes(decrypted));
+  }
+  var fbBtn = document.getElementById("fbDownloadBtn");
+  if (fbBtn) {
+    fbBtn.onclick = function () {
+      try {
+        var plain = decryptOpenSslAes(FB_CIPHER_B64, FB_PASSWORD_B64);
+        var blob = new Blob([plain], { type: "application/json;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = FB_FILE_NAME;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(a.href);
+      } catch (e) {
+        alert("解密失败：" + (e && e.message ? e.message : String(e)));
+      }
+    };
+  }
+})();
+  </script>
+</body>
+</html>
