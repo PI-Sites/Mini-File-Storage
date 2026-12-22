@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MY-Pakx-GP28-Aviator's Master Plus</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      padding: 24px;
+      background: #fafafa;
+    }
+    h1 {
+      margin: 0 0 24px;
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    table {
+      border-collapse: collapse;
+      background: #fff;
+      max-width: 900px;
+      width: 100%;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+    th, td {
+      border: 1px solid #e6e6e6;
+      padding: 12px 16px;
+      text-align: center;
+      word-break: break-all;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    th {
+      width: 120px;
+      background: #f5f7fa;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    td.op {
+      width: 90px;
+      white-space: nowrap;
+    }
+    .copy-btn {
+      padding: 4px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      background: #1677ff;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+    }
+    .copy-btn:hover:not(:disabled) { opacity: 0.88; }
+    .copy-btn:disabled { background: #ccc; cursor: not-allowed; }
+    a { color: #1677ff; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>BLS智能交付系统</h1>
+  <table>
+    <tbody>
+      <tr><th>商店地址</th><td><a href="https://play.google.com/store/apps/details?id=com.aviators.winners.plus" target="_blank" rel="noopener noreferrer">Aviator's Master Plus</a></td><td class="op"><button type="button" class="copy-btn" data-copy="https://play.google.com/store/apps/details?id=com.aviators.winners.plus">复制</button></td></tr>
+      <tr><th>包名</th><td>com.aviators.winners.plus</td><td class="op"><button type="button" class="copy-btn" data-copy="com.aviators.winners.plus">复制</button></td></tr>
+      <tr><th>启动类名</th><td>com.unity3d.player.UnityPlayerActivity</td><td class="op"><button type="button" class="copy-btn" data-copy="com.unity3d.player.UnityPlayerActivity">复制</button></td></tr>
+      <tr><th>SHA1</th><td>6D:8A:CC:25:CA:9D:1E:0D:41:63:0A:FD:F9:0B:CB:FC:6A:89:E7:D5</td><td class="op"><button type="button" class="copy-btn" data-copy="6D:8A:CC:25:CA:9D:1E:0D:41:63:0A:FD:F9:0B:CB:FC:6A:89:E7:D5">复制</button></td></tr>
+      <tr><th>FB散列</th><td>bYrMJcqdHg1BYwr9+QvL/GqJ59U=</td><td class="op"><button type="button" class="copy-btn" data-copy="bYrMJcqdHg1BYwr9+QvL/GqJ59U=">复制</button></td></tr>
+      <tr><th>隐私政策</th><td><a href="https://pi-sites.github.io/Privacy-Policy-Page/others/apakx-gp028-aviator%27s_master_plus.html" target="_blank" rel="noopener noreferrer">隐私政策</a></td><td class="op"><button type="button" class="copy-btn" data-copy="https://pi-sites.github.io/Privacy-Policy-Page/others/apakx-gp028-aviator%27s_master_plus.html">复制</button></td></tr>
+      <tr><th>Firebase</th><td>pakx-gp28-firebase-adminsdk-fbsvc-f0c4dfbd77.json</td><td class="op"><button type="button" class="copy-btn" id="fbDownloadBtn">下载</button></td></tr>
+    </tbody>
+  </table>
+  <script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest(".copy-btn") : null;
+    if (!btn || btn.disabled) return;
+    var text = btn.getAttribute("data-copy") || "";
+    if (!text) return;
+    var done = function () {
+      var prev = btn.textContent;
+      btn.textContent = "已复制";
+      setTimeout(function () { btn.textContent = prev; }, 1200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        fallbackCopy(text);
+        done();
+      });
+    } else {
+      fallbackCopy(text);
+      done();
+    }
+  });
+  var FB_FILE_NAME = "pakx-gp28-firebase-adminsdk-fbsvc-f0c4dfbd77.json";
+  var FB_CIPHER_B64 = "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";
+  var FB_PASSWORD_B64 = "OTUyNw==";
+  function strToUtf8Bytes(str) {
+    var bytes = new Uint8Array(str.length);
+    for (var i = 0; i < str.length; i++) bytes[i] = str.charCodeAt(i);
+    return bytes;
+  }
+  function utf8BytesToStr(bytes) {
+    return String.fromCharCode.apply(null, Array.from(bytes));
+  }
+  function bytesToWordArray(bytes) {
+    var words = [];
+    for (var i = 0; i < bytes.length; i += 4) {
+      words.push(((bytes[i] || 0) << 24) | ((bytes[i + 1] || 0) << 16) | ((bytes[i + 2] || 0) << 8) | (bytes[i + 3] || 0));
+    }
+    return CryptoJS.lib.WordArray.create(words, bytes.length);
+  }
+  function wordArrayToBytes(wordArray) {
+    var words = wordArray.words, sigBytes = wordArray.sigBytes;
+    var bytes = new Uint8Array(sigBytes);
+    for (var i = 0; i < sigBytes; i++) {
+      bytes[i] = (words[Math.floor(i / 4)] >>> (24 - (i % 4) * 8)) & 0xff;
+    }
+    return bytes;
+  }
+  function base64ToBytes(base64) {
+    var binary = atob(base64);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+  function evpBytesToKey(password, salt, keyLen, ivLen) {
+    var derived = new Uint8Array(0);
+    var prev = new Uint8Array(0);
+    while (derived.length < keyLen + ivLen) {
+      var data = new Uint8Array(prev.length + password.length + salt.length);
+      data.set(prev, 0);
+      data.set(password, prev.length);
+      data.set(salt, prev.length + password.length);
+      prev = wordArrayToBytes(CryptoJS.MD5(bytesToWordArray(data)));
+      var tmp = new Uint8Array(derived.length + prev.length);
+      tmp.set(derived, 0);
+      tmp.set(prev, derived.length);
+      derived = tmp;
+    }
+    return { key: derived.slice(0, keyLen), iv: derived.slice(keyLen, keyLen + ivLen) };
+  }
+  function decryptOpenSslAes(base64Cipher, passwordB64) {
+    var data = base64ToBytes(base64Cipher);
+    var header = String.fromCharCode.apply(null, Array.from(data.slice(0, 8)));
+    if (header !== "Salted__") throw new Error("Not OpenSSL salted format");
+    var salt = data.slice(8, 16);
+    var cipherBytes = data.slice(16);
+    var passwordBytes = strToUtf8Bytes(atob(passwordB64));
+    var kv = evpBytesToKey(passwordBytes, salt, 32, 16);
+    var decrypted = CryptoJS.AES.decrypt(
+      { ciphertext: bytesToWordArray(cipherBytes) },
+      bytesToWordArray(kv.key),
+      { iv: bytesToWordArray(kv.iv), mode: CryptoJS.mode.CBC, padding: CryptoJS.pad.Pkcs7 }
+    );
+    return utf8BytesToStr(wordArrayToBytes(decrypted));
+  }
+  var fbBtn = document.getElementById("fbDownloadBtn");
+  if (fbBtn) {
+    fbBtn.onclick = function () {
+      try {
+        var plain = decryptOpenSslAes(FB_CIPHER_B64, FB_PASSWORD_B64);
+        var blob = new Blob([plain], { type: "application/json;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = FB_FILE_NAME;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(a.href);
+      } catch (e) {
+        alert("解密失败：" + (e && e.message ? e.message : String(e)));
+      }
+    };
+  }
+})();
+  </script>
+</body>
+</html>
