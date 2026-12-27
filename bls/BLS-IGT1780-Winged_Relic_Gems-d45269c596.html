@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BLS-IGT1780-Winged Relic Gems</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      padding: 24px;
+      background: #fafafa;
+    }
+    h1 {
+      margin: 0 0 24px;
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    table {
+      border-collapse: collapse;
+      background: #fff;
+      max-width: 900px;
+      width: 100%;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+    th, td {
+      border: 1px solid #e6e6e6;
+      padding: 12px 16px;
+      text-align: center;
+      word-break: break-all;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    th {
+      width: 120px;
+      background: #f5f7fa;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    td.op {
+      min-width: 90px;
+      white-space: nowrap;
+    }
+    .copy-btn {
+      padding: 4px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      background: #1677ff;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+    }
+    .copy-btn + .copy-btn { margin-left: 6px; }
+    .copy-btn:hover:not(:disabled) { opacity: 0.88; }
+    .copy-btn:disabled { background: #ccc; cursor: not-allowed; }
+    a { color: #1677ff; text-decoration: underline; }
+    .modal-mask {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-sizing: border-box;
+      z-index: 999;
+    }
+    .modal-mask.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 760px;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+      font-weight: 600;
+      word-break: break-all;
+    }
+    .modal-head > div { flex-shrink: 0; }
+    .modal-close { background: #8c8c8c; }
+    .modal-pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      background: #f7f8fa;
+      text-align: left;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <h1>BLS智能交付系统</h1>
+  <table>
+    <tbody>
+      <tr><th>商店地址</th><td><a href="https://play.google.com/store/apps/details?id=com.wingedym.relicgemsmj" target="_blank" rel="noopener noreferrer">Winged Relic Gems</a></td><td class="op"><button type="button" class="copy-btn" data-copy="https://play.google.com/store/apps/details?id=com.wingedym.relicgemsmj">复制</button></td></tr>
+      <tr><th>包名</th><td>com.wingedym.relicgemsmj</td><td class="op"><button type="button" class="copy-btn" data-copy="com.wingedym.relicgemsmj">复制</button></td></tr>
+      <tr><th>启动类名</th><td>com.unity3d.player.UnityPlayerActivity</td><td class="op"><button type="button" class="copy-btn" data-copy="com.unity3d.player.UnityPlayerActivity">复制</button></td></tr>
+      <tr><th>SHA1</th><td>1C:3A:CE:BB:E6:64:9F:28:A1:92:90:AE:35:84:BB:E8:49:40:57:80</td><td class="op"><button type="button" class="copy-btn" data-copy="1C:3A:CE:BB:E6:64:9F:28:A1:92:90:AE:35:84:BB:E8:49:40:57:80">复制</button></td></tr>
+      <tr><th>FB散列</th><td>HDrOu+ZknyihkpCuNYS76ElAV4A=</td><td class="op"><button type="button" class="copy-btn" data-copy="HDrOu+ZknyihkpCuNYS76ElAV4A=">复制</button></td></tr>
+      <tr><th>隐私政策</th><td><a href="https://pi-sites.github.io/Privacy-Policy-Page/bls/1780-winged_relic_gems.html" target="_blank" rel="noopener noreferrer">隐私政策</a></td><td class="op"><button type="button" class="copy-btn" data-copy="https://pi-sites.github.io/Privacy-Policy-Page/bls/1780-winged_relic_gems.html">复制</button></td></tr>
+      <tr><th>Firebase</th><td>igt1780-firebase-adminsdk-fbsvc-4106c07dbb.json</td><td class="op"><button type="button" class="copy-btn" id="fbViewBtn">查看</button><button type="button" class="copy-btn" id="fbDownloadBtn">下载</button></td></tr>
+    </tbody>
+  </table>
+  <div id="fbModal" class="modal-mask">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>igt1780-firebase-adminsdk-fbsvc-4106c07dbb.json</span>
+        <div>
+          <button type="button" class="copy-btn" id="fbModalCopy">复制</button>
+          <button type="button" class="copy-btn modal-close" id="fbModalClose">关闭</button>
+        </div>
+      </div>
+      <pre id="fbModalPre" class="modal-pre"></pre>
+    </div>
+  </div>
+  <script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  }
+  function copyText(text, btn) {
+    var done = function () {
+      var prev = btn.textContent;
+      btn.textContent = "已复制";
+      setTimeout(function () { btn.textContent = prev; }, 1200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        fallbackCopy(text);
+        done();
+      });
+    } else {
+      fallbackCopy(text);
+      done();
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest(".copy-btn") : null;
+    if (!btn || btn.disabled) return;
+    var text = btn.getAttribute("data-copy") || "";
+    if (!text) return;
+    copyText(text, btn);
+  });
+  var FB_FILE_NAME = "igt1780-firebase-adminsdk-fbsvc-4106c07dbb.json";
+  var FB_CIPHER_B64 = "U2FsdGVkX187Y0oyI/ud/FfktolrI4STMT4tE5cBC+rONfxG75kw6Pi/h3dcrVzVfbvaJgUG+/LmpYCJokWrRDEDg61iclJk9y41lbKPBSNOWoITKbkZXj3Y2KpfgjF8pz8OgC9GZLGVKvNtbZsR/y3eUV6Qpi1HfikEmmUbfy+na9SfHwk6YchXlWS/QiT4V6C58asawayYC8hIbl0qJpPwXWGW+owZHKaPiJAhKAWPiqYHgupOQAOp0r6IJJtoXGSkHmK/acrCMGh4TZ2MR65Y5Grh3wzcR4wKEEKxcvMzQYUs48PkstVcXStrl79DwOn73g1IlDKqGHsj/1e6YpOQR4dSgzeK0sJMlPFk8EMPIvYkozNuK/eLtWyapNo3+CYdumYR8DNrNaTFZP/tHGz1GDoDb8aMixwe1PD8hC0eMfRrlfTJyDeBlBHuzWD7+G/7x/s6L8B0awpS0hBG2CPoXVOPVWevrqpa2bXd1bb+maus5FEd5RaaTPlnVT7CDg4N3XmsvMzwy8rmhPgdoULwffVZdVT74ogccYR/W/6fcPMU1S+yDUoHZV4uNZCJpbPpBcz1kVZ2xMAletWFO53gz3mRUGhZc1SpCIu12BrYgNsAfwzt+EysRnoj0iXBv+Is0qVnZCs9+LHA8vXJ/fvf6ItB0YKVG9aGlpnXRXDR80pNEsKD0pQEnNJN5iB7HyOKf7yggnU459cpErJZg4hPn9LT4WGdo87zdZ/tRxuhnEU/iGhHpcbeKiaWgwG39EWWAZ26nyJzzHNO5uQVSzy1fDx0edPKZ8CUp/59JcmRLlJbL06JG34CElAt5tuacnq9qu4A2S7ZvWWn9VZKfnF8/VLG9w23V3v+2oqtS0Ptp/voa9OvNu0wgH8/9jJqaoJ1y2bORp4K6AXIf83yw/EfNhWJ2Omy0lYMGjZOSbyFkrP1MB70qMCGPQJv39apjVsxPCFk5dlq8IDIl1LGFc4lsnVqWZnRqAdlzVXNF1WZmqT21F62F2qLmjL1B93PBhlHRToWPpvG+5+qN/NW1WrWRjydw+jD+6AXfmT5oMGQnw+4P5Dq9HpqsIY0qEe4e6jhrJyZ24zFxhg4l5mrxX8tJFL24rIqfxMu5vbYE6UJpa8OgB/QEJLHmwYCbllGt+JoSbq5D/NWk0lNUlIpg/JDm1De1PH45+KxSdl0wocHZqH30QUp75fsD78yYu5PyHVNmtocOb2mvv+vHiyGK6IX68afwjfJ1Fp8xEYKdzVJqO8SiyWnZJxxb7INivcOGdZN7NYWzsRTAXNQRZGmCqZFwlzQBC7eVuN01gQtEGwe4jaM6Rkmcehx8sZbOMxFhHS7wQVsG6qYBFWgQwdSRz2rnZ9EN4+jULuJ48UJb6HAjGPZO/IZpvHx7FeDWc4P4wuH3cs/IbKA2dEPyC4val60pF6mRwUHk44Oailce7V+uHkdL2XW2Jj/0vPA4S7qBhFwq2a6DzBMn3IiTfRS7XNG/CY9mbbbhuzIskRv8GF2WG1WBIGJxZsR6/wvN/T6DUVQjb4Nm7TDFYDQ24DHqz/lap2x+qLKtukhIYsN3N+c5KhUSbQjUo8FfncWBpobERgi8saV1QKbnKjzbouGmqfDbLgZhFUIf5+4fZFkkiXYPikJs0XpQHKv25UKnfP1Zxp98ied8iKuKGXVYA9am8EOJ17JwUFhhd3B42bEyHLFqAMz+wyB3cbfg8hfWSy5wtcf8VFp9+PpE0uM+YrrQYMd1Q2uNwyFWKlPBZUWP5xI5cvI23j8Sf1cQtCXervFepaODNY5HZVpBmxmFEk/4EAwCqy2w2vqrjxs/KKZH0clsSo7nmdtoPQPy5Lhu0cgKrobRK3db0vV5F2UCQ+90IQOujAtWwd69CZNOmeAz6o1u4HAsXx8ynkUPK3W/felGxvsg/+t39aPHr+Gm7OKe1kJQNKpaklwAcDi4n40aLU+Zbt6+fQ23vhb9nxqd1pwJr7gg2GS8dm48L0O9bUADxkCWi4WllBDh4kDLKZPe7U0qjmerbLi11dULNDCVEBV7Igs3EY9U7cO400ubzm0ieDgXBt3r8QxdRyvz+h2/EgIBqU4tkMsfsSMqAUDcQI+XLRYRcrN33FTVftMlBAe/pNjvXJU2NzN0W3S00MZjU5TIUzEpC5mt2t8OYyO7wixJ3raCcoXyEDDoyZL+QeaRtJHT5jD75X6kckKxoWzS3FKaDgwZcK2WCyxuGESv6a/GE8uxjzGd/M0Jd2asPjuEYiyoaNWA7x2w79hbkwF8bEN8flB59BNqbt8BzaDlg99JPkEULjcYYajWJLR3TZEa51+y3pgNFcExGyECF4h/CZt/e/3rxr+4GtPpPEzydbKA3SSteW2UQbs5pdb/5kxFG2VlNjA4wgLcVfB+1EXeXBUGEa/Q+g9PdtTbgVcv+697QkT+5aMbsgwdTL8fFzjx/semIOk3QnjpCalJr41ShUbWKSR31UKXf88kjpOhiQdtn/n7k0n5TPC5PveFU6dFGb/I9hJxOh4GfLfyuk19ODJTrpmxlC+WQWD/uwIuBBd52o5cnlL0mTk+pqw3HmBvwe5NxFwflBCPShlyhdd4im/EXLfw58tOuAlDbMBws9JTfJR10k/kr+r32vUhFnNVjhvFeSrVoLzSUEh/7fWuPo0OAdFF8Os8Q4WhRiTZwzecy9vwFImo+ay8MzOOivvpWDWFaWi7EVhs5I/1jIbedZG91Ks6arkLVQTSUgwKLnfP1DUuXzkNIpBYYEiN+j/YLPP5r++wcipDYMGdQIdpKQBCUqVUUwd2Q+7FJpH3M4y8DBf8DEpBtPHTQY8UOm0gSKBfx+bmfUUCDjWYpYRXAX43xTr9C0Or8mzhPyQif19Bz+1jtSjNb5rmgD82Yn2bky6mWbmkFj+/kJ30jNPWmqoE7PszOiY03JlHhLCBsiW1VCQwsvPK6NZNlCy5/e8+U8bwhiBI+FJMSAQ/ztWudKiYkyvNnqmobJMXdlRZNsxerDq1xYfcUvKvPcQMAbMT2mymA9BwyfN6ZVZrHo1GEO/WpfRlz/btqpzZBT/13tBWA/rwAvBzUDBR8514xHHi9OeL294wM0ggFGh57TAbQ0uxa5WuK/yQPE62EKAPjHUGikGfTNK29BsBJTPtPmhreWWLVbm47w2HSMxtHnWCcEKD4FEOntzWQgHK0YsllHkrbt9eAquKdIa7sXnieS5xm7dqT5tJ89k1m5oxl8eUd8=";
+  var FB_PASSWORD_B64 = "OTUyNw==";
+  function strToUtf8Bytes(str) {
+    var bytes = new Uint8Array(str.length);
+    for (var i = 0; i < str.length; i++) bytes[i] = str.charCodeAt(i);
+    return bytes;
+  }
+  function utf8BytesToStr(bytes) {
+    return String.fromCharCode.apply(null, Array.from(bytes));
+  }
+  function bytesToWordArray(bytes) {
+    var words = [];
+    for (var i = 0; i < bytes.length; i += 4) {
+      words.push(((bytes[i] || 0) << 24) | ((bytes[i + 1] || 0) << 16) | ((bytes[i + 2] || 0) << 8) | (bytes[i + 3] || 0));
+    }
+    return CryptoJS.lib.WordArray.create(words, bytes.length);
+  }
+  function wordArrayToBytes(wordArray) {
+    var words = wordArray.words, sigBytes = wordArray.sigBytes;
+    var bytes = new Uint8Array(sigBytes);
+    for (var i = 0; i < sigBytes; i++) {
+      bytes[i] = (words[Math.floor(i / 4)] >>> (24 - (i % 4) * 8)) & 0xff;
+    }
+    return bytes;
+  }
+  function base64ToBytes(base64) {
+    var binary = atob(base64);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+  function evpBytesToKey(password, salt, keyLen, ivLen) {
+    var derived = new Uint8Array(0);
+    var prev = new Uint8Array(0);
+    while (derived.length < keyLen + ivLen) {
+      var data = new Uint8Array(prev.length + password.length + salt.length);
+      data.set(prev, 0);
+      data.set(password, prev.length);
+      data.set(salt, prev.length + password.length);
+      prev = wordArrayToBytes(CryptoJS.MD5(bytesToWordArray(data)));
+      var tmp = new Uint8Array(derived.length + prev.length);
+      tmp.set(derived, 0);
+      tmp.set(prev, derived.length);
+      derived = tmp;
+    }
+    return { key: derived.slice(0, keyLen), iv: derived.slice(keyLen, keyLen + ivLen) };
+  }
+  function decryptOpenSslAes(base64Cipher, passwordB64) {
+    var data = base64ToBytes(base64Cipher);
+    var header = String.fromCharCode.apply(null, Array.from(data.slice(0, 8)));
+    if (header !== "Salted__") throw new Error("Not OpenSSL salted format");
+    var salt = data.slice(8, 16);
+    var cipherBytes = data.slice(16);
+    var passwordBytes = strToUtf8Bytes(atob(passwordB64));
+    var kv = evpBytesToKey(passwordBytes, salt, 32, 16);
+    var decrypted = CryptoJS.AES.decrypt(
+      { ciphertext: bytesToWordArray(cipherBytes) },
+      bytesToWordArray(kv.key),
+      { iv: bytesToWordArray(kv.iv), mode: CryptoJS.mode.CBC, padding: CryptoJS.pad.Pkcs7 }
+    );
+    return utf8BytesToStr(wordArrayToBytes(decrypted));
+  }
+  var fbBtn = document.getElementById("fbDownloadBtn");
+  if (fbBtn) {
+    fbBtn.onclick = function () {
+      try {
+        var plain = decryptOpenSslAes(FB_CIPHER_B64, FB_PASSWORD_B64);
+        var blob = new Blob([plain], { type: "application/json;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = FB_FILE_NAME;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(a.href);
+      } catch (e) {
+        alert("解密失败：" + (e && e.message ? e.message : String(e)));
+      }
+    };
+  }
+  var fbViewBtn = document.getElementById("fbViewBtn");
+  var fbModal = document.getElementById("fbModal");
+  var fbModalPre = document.getElementById("fbModalPre");
+  var fbModalCopy = document.getElementById("fbModalCopy");
+  var fbModalClose = document.getElementById("fbModalClose");
+  var fbPlainText = "";
+  if (fbViewBtn && fbModal && fbModalPre) {
+    fbViewBtn.onclick = function () {
+      try {
+        var plain = decryptOpenSslAes(FB_CIPHER_B64, FB_PASSWORD_B64);
+        try {
+          fbPlainText = JSON.stringify(JSON.parse(plain), null, 2);
+        } catch (_) {
+          fbPlainText = plain;
+        }
+        fbModalPre.textContent = fbPlainText;
+        fbModal.classList.add("open");
+      } catch (e) {
+        alert("解密失败：" + (e && e.message ? e.message : String(e)));
+      }
+    };
+    if (fbModalCopy) {
+      fbModalCopy.onclick = function () {
+        if (fbPlainText) copyText(fbPlainText, fbModalCopy);
+      };
+    }
+    if (fbModalClose) {
+      fbModalClose.onclick = function () {
+        fbModal.classList.remove("open");
+      };
+    }
+    fbModal.onclick = function (e) {
+      if (e.target === fbModal) fbModal.classList.remove("open");
+    };
+  }
+})();
+  </script>
+</body>
+</html>
