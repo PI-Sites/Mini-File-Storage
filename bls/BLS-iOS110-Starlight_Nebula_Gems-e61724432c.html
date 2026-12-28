@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BLS-iOS110-Starlight Nebula Gems</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      padding: 24px;
+      background: #fafafa;
+    }
+    h1 {
+      margin: 0 0 24px;
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    table {
+      border-collapse: collapse;
+      background: #fff;
+      max-width: 900px;
+      width: 100%;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+    th, td {
+      border: 1px solid #e6e6e6;
+      padding: 12px 16px;
+      text-align: center;
+      word-break: break-all;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    th {
+      width: 120px;
+      background: #f5f7fa;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    td.op {
+      min-width: 90px;
+      white-space: nowrap;
+    }
+    .copy-btn {
+      padding: 4px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      background: #1677ff;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+    }
+    .copy-btn + .copy-btn { margin-left: 6px; }
+    .copy-btn:hover:not(:disabled) { opacity: 0.88; }
+    .copy-btn:disabled { background: #ccc; cursor: not-allowed; }
+    a { color: #1677ff; text-decoration: underline; }
+    .modal-mask {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-sizing: border-box;
+      z-index: 999;
+    }
+    .modal-mask.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 760px;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+      font-weight: 600;
+      word-break: break-all;
+    }
+    .modal-head > div { flex-shrink: 0; }
+    .modal-close { background: #8c8c8c; }
+    .modal-pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      background: #f7f8fa;
+      text-align: left;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <h1>BLS智能交付系统</h1>
+  <table>
+    <tbody>
+      <tr><th>商店地址</th><td><a href="https://apps.apple.com/us/app/starlight-nebula-gems/id6845405015" target="_blank" rel="noopener noreferrer">Starlight Nebula Gems</a></td><td class="op"><button type="button" class="copy-btn" data-copy="https://apps.apple.com/us/app/starlight-nebula-gems/id6845405015">复制</button></td></tr>
+      <tr><th>包名（BundleID）</th><td>com.starlight.nebula.emgsa</td><td class="op"><button type="button" class="copy-btn" data-copy="com.starlight.nebula.emgsa">复制</button></td></tr>
+      <tr><th>应用ID</th><td>6845405015</td><td class="op"><button type="button" class="copy-btn" data-copy="6845405015">复制</button></td></tr>
+      <tr><th>隐私政策</th><td><a href="https://pi-sites.github.io/Privacy-Policy-Page/bls/ios110-starlight_nebula_gems.html" target="_blank" rel="noopener noreferrer">隐私政策</a></td><td class="op"><button type="button" class="copy-btn" data-copy="https://pi-sites.github.io/Privacy-Policy-Page/bls/ios110-starlight_nebula_gems.html">复制</button></td></tr>
+      <tr><th>Firebase</th><td>ios110_saker_gcc_ios_2670_firebase_adminsdk_fbsvc_2c6c4f1bcc.json</td><td class="op"><button type="button" class="copy-btn" id="fbViewBtn">查看</button><button type="button" class="copy-btn" id="fbDownloadBtn">下载</button></td></tr>
+    </tbody>
+  </table>
+  <div id="fbModal" class="modal-mask">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>ios110_saker_gcc_ios_2670_firebase_adminsdk_fbsvc_2c6c4f1bcc.json</span>
+        <div>
+          <button type="button" class="copy-btn" id="fbModalCopy">复制</button>
+          <button type="button" class="copy-btn modal-close" id="fbModalClose">关闭</button>
+        </div>
+      </div>
+      <pre id="fbModalPre" class="modal-pre"></pre>
+    </div>
+  </div>
+  <script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  }
+  function copyText(text, btn) {
+    var done = function () {
+      var prev = btn.textContent;
+      btn.textContent = "已复制";
+      setTimeout(function () { btn.textContent = prev; }, 1200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        fallbackCopy(text);
+        done();
+      });
+    } else {
+      fallbackCopy(text);
+      done();
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest(".copy-btn") : null;
+    if (!btn || btn.disabled) return;
+    var text = btn.getAttribute("data-copy") || "";
+    if (!text) return;
+    copyText(text, btn);
+  });
+  var FB_FILE_NAME = "ios110_saker_gcc_ios_2670_firebase_adminsdk_fbsvc_2c6c4f1bcc.json";
+  var FB_CIPHER_B64 = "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";
+  var FB_PASSWORD_B64 = "OTUyNw==";
+  function strToUtf8Bytes(str) {
+    var bytes = new Uint8Array(str.length);
+    for (var i = 0; i < str.length; i++) bytes[i] = str.charCodeAt(i);
+    return bytes;
+  }
+  function utf8BytesToStr(bytes) {
+    return String.fromCharCode.apply(null, Array.from(bytes));
+  }
+  function bytesToWordArray(bytes) {
+    var words = [];
+    for (var i = 0; i < bytes.length; i += 4) {
+      words.push(((bytes[i] || 0) << 24) | ((bytes[i + 1] || 0) << 16) | ((bytes[i + 2] || 0) << 8) | (bytes[i + 3] || 0));
+    }
+    return CryptoJS.lib.WordArray.create(words, bytes.length);
+  }
+  function wordArrayToBytes(wordArray) {
+    var words = wordArray.words, sigBytes = wordArray.sigBytes;
+    var bytes = new Uint8Array(sigBytes);
+    for (var i = 0; i < sigBytes; i++) {
+      bytes[i] = (words[Math.floor(i / 4)] >>> (24 - (i % 4) * 8)) & 0xff;
+    }
+    return bytes;
+  }
+  function base64ToBytes(base64) {
+    var binary = atob(base64);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+  function evpBytesToKey(password, salt, keyLen, ivLen) {
+    var derived = new Uint8Array(0);
+    var prev = new Uint8Array(0);
+    while (derived.length < keyLen + ivLen) {
+      var data = new Uint8Array(prev.length + password.length + salt.length);
+      data.set(prev, 0);
+      data.set(password, prev.length);
+      data.set(salt, prev.length + password.length);
+      prev = wordArrayToBytes(CryptoJS.MD5(bytesToWordArray(data)));
+      var tmp = new Uint8Array(derived.length + prev.length);
+      tmp.set(derived, 0);
+      tmp.set(prev, derived.length);
+      derived = tmp;
+    }
+    return { key: derived.slice(0, keyLen), iv: derived.slice(keyLen, keyLen + ivLen) };
+  }
+  function decryptOpenSslAes(base64Cipher, passwordB64) {
+    var data = base64ToBytes(base64Cipher);
+    var header = String.fromCharCode.apply(null, Array.from(data.slice(0, 8)));
+    if (header !== "Salted__") throw new Error("Not OpenSSL salted format");
+    var salt = data.slice(8, 16);
+    var cipherBytes = data.slice(16);
+    var passwordBytes = strToUtf8Bytes(atob(passwordB64));
+    var kv = evpBytesToKey(passwordBytes, salt, 32, 16);
+    var decrypted = CryptoJS.AES.decrypt(
+      { ciphertext: bytesToWordArray(cipherBytes) },
+      bytesToWordArray(kv.key),
+      { iv: bytesToWordArray(kv.iv), mode: CryptoJS.mode.CBC, padding: CryptoJS.pad.Pkcs7 }
+    );
+    return utf8BytesToStr(wordArrayToBytes(decrypted));
+  }
+  var fbBtn = document.getElementById("fbDownloadBtn");
+  if (fbBtn) {
+    fbBtn.onclick = function () {
+      try {
+        var plain = decryptOpenSslAes(FB_CIPHER_B64, FB_PASSWORD_B64);
+        var blob = new Blob([plain], { type: "application/json;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = FB_FILE_NAME;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(a.href);
+      } catch (e) {
+        alert("解密失败：" + (e && e.message ? e.message : String(e)));
+      }
+    };
+  }
+  var fbViewBtn = document.getElementById("fbViewBtn");
+  var fbModal = document.getElementById("fbModal");
+  var fbModalPre = document.getElementById("fbModalPre");
+  var fbModalCopy = document.getElementById("fbModalCopy");
+  var fbModalClose = document.getElementById("fbModalClose");
+  var fbPlainText = "";
+  if (fbViewBtn && fbModal && fbModalPre) {
+    fbViewBtn.onclick = function () {
+      try {
+        var plain = decryptOpenSslAes(FB_CIPHER_B64, FB_PASSWORD_B64);
+        try {
+          fbPlainText = JSON.stringify(JSON.parse(plain), null, 2);
+        } catch (_) {
+          fbPlainText = plain;
+        }
+        fbModalPre.textContent = fbPlainText;
+        fbModal.classList.add("open");
+      } catch (e) {
+        alert("解密失败：" + (e && e.message ? e.message : String(e)));
+      }
+    };
+    if (fbModalCopy) {
+      fbModalCopy.onclick = function () {
+        if (fbPlainText) copyText(fbPlainText, fbModalCopy);
+      };
+    }
+    if (fbModalClose) {
+      fbModalClose.onclick = function () {
+        fbModal.classList.remove("open");
+      };
+    }
+    fbModal.onclick = function (e) {
+      if (e.target === fbModal) fbModal.classList.remove("open");
+    };
+  }
+})();
+  </script>
+</body>
+</html>
